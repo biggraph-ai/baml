@@ -38,7 +38,7 @@ jobs:
           env: docs-${{ inputs.is_canary && 'prod' || 'dev' }}
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: '20'
 
@@ -64,7 +64,7 @@ jobs:
 
       - name: Comment URL in PR
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        uses: marocchino/sticky-pull-request-comment@v4.0.2
         with:
           header: docs-preview
           path: preview_url.txt
